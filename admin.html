@@ -6,128 +6,182 @@
   <title>Admin Vault — Mystic_Uarts</title>
   <style>
     :root {
-      --bg: #0b0c10;
-      --surface: #13151c;
-      --border: #252936;
-      --text: #f3f4f8;
-      --muted: #9aa0b2;
-      --accent: #a78bfa;
-      --accent-2: #38bdf8;
+      --bg: #000000;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --silver: #cbd5e1;
+      --diamond: #e2e8f0;
+      --chrome: #64748b;
+      --danger: #f87171;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(226, 232, 240, 0.14), transparent 42%),
+        radial-gradient(circle at 15% 12%, rgba(148, 163, 184, 0.12), transparent 48%),
+        var(--bg);
       color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
+      padding: 2rem 1.25rem 5rem;
+      line-height: 1.6;
     }
-    .box {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
+    .wrap { max-width: 680px; margin: 0 auto; }
+    a { color: var(--silver); text-decoration: none; font-size: 0.9rem; }
+    a:hover { color: var(--diamond); text-shadow: 0 0 12px rgba(226, 232, 240, 0.45); }
+    h1 {
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      margin: 1.25rem 0 0.35rem;
+      background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 55%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    h1 { font-size: 1.4rem; margin-bottom: 0.5rem; }
-    p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
-    .form-group { margin-bottom: 1rem; }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .sub { color: var(--muted); margin-bottom: 2.25rem; font-size: 0.95rem; }
+    .field { margin-bottom: 1.5rem; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--silver);
+      margin-bottom: 0.45rem;
+    }
     input, textarea, select {
       width: 100%;
-      background: #090a0f;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 0.75rem;
-      font-size: 0.95rem;
-    }
-    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #090a0f;
-      font-weight: 700;
+      background: transparent;
+      color: var(--diamond);
       border: none;
-      border-radius: 8px;
-      padding: 0.85rem;
-      font-size: 0.95rem;
+      padding: 0.55rem 0;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(226, 232, 240, 0.35);
+    }
+    select option { background: #0b0d10; color: var(--diamond); }
+    .row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .row > .field { flex: 1 1 220px; }
+    .actions { display: flex; gap: 1.75rem; align-items: center; margin-top: 2rem; flex-wrap: wrap; }
+    .btn {
+      background: linear-gradient(120deg, #e2e8f0, #94a3b8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
       cursor: pointer;
-      margin-top: 1rem;
+      padding: 0;
+      letter-spacing: 0.03em;
     }
-    .nav-back {
-      display: inline-block;
-      margin-bottom: 1.5rem;
+    .btn:hover { filter: drop-shadow(0 0 10px rgba(226, 232, 240, 0.45)); }
+    .btn.secondary {
+      background: none;
       color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
+      font-weight: 500;
     }
-    .feedback {
-      margin-top: 1rem;
-      font-size: 0.85rem;
-      padding: 0.8rem;
-      border-radius: 8px;
-      display: none;
-    }
-    .feedback.error { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .feedback.success { display: block; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .status { margin-top: 1.25rem; font-size: 0.9rem; color: var(--diamond); }
+    .status.err { color: var(--danger); }
     .hidden { display: none; }
+    .hint { font-size: 0.8rem; color: var(--chrome); margin-top: 0.25rem; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <a class="nav-back" href="./index.html">← Back to Storefront</a>
+  <div class="wrap">
+    <a href="./index.html">← Audience Storefront</a>
 
     <div id="login-section">
       <h1>Admin Sign In</h1>
-      <p>Authenticate to manage digital drops.</p>
+      <p class="sub">Use your Supabase Auth email and password.</p>
       <form id="login-form">
-        <div class="form-group">
-          <label>Email</label>
+        <div class="field">
+          <label for="email">Email</label>
           <input type="email" id="email" required placeholder="you@domain.com" />
         </div>
-        <div class="form-group">
-          <label>Password</label>
+        <div class="field">
+          <label for="password">Password</label>
           <input type="password" id="password" required />
         </div>
-        <button type="submit" class="btn">Sign In</button>
+        <div class="actions">
+          <button type="submit" class="btn">Enter Vault →</button>
+        </div>
       </form>
     </div>
 
     <div id="admin-section" class="hidden">
-      <h1>Create New Drop</h1>
-      <p>Publish a new item to the live vault.</p>
+      <h1>Publish Drop</h1>
+      <p class="sub">Add products, short bios, up to 5-min explainer reels, or custom categories.</p>
+
       <form id="product-form">
-        <div class="form-group">
-          <label>Title</label>
-          <input type="text" id="title" required placeholder="e.g., Cybernetic Light Pack" />
+        <div class="field">
+          <label for="title">Title</label>
+          <input type="text" id="title" required placeholder="e.g., Interview Prep Kit" />
         </div>
-        <div class="form-group">
-          <label>Category</label>
-          <input type="text" id="category" placeholder="e.g., 3D Assets, Presets" />
+
+        <div class="row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="Freelancers">Freelancers</option>
+              <option value="Students">Students</option>
+              <option value="Strategists">Strategists</option>
+              <option value="Analysts">Analysts</option>
+              <option value="Debriefs">Debriefs</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new_category">Or Add New Category</label>
+            <input type="text" id="new_category" placeholder="e.g., Founders" />
+          </div>
         </div>
-        <div class="form-group">
-          <label>Price ($)</label>
-          <input type="number" step="0.01" id="price" required placeholder="9.99" />
+
+        <div class="row">
+          <div class="field">
+            <label for="price">Price (USD)</label>
+            <input type="number" step="0.01" id="price" required placeholder="19.00" />
+          </div>
+          <div class="field">
+            <label for="provider">Checkout Platform</label>
+            <select id="provider">
+              <option value="Selar">Selar</option>
+              <option value="Payhip">Payhip</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Checkout URL</label>
-          <input type="url" id="checkout_url" placeholder="https://buy.stripe.com/..." />
+
+        <div class="field">
+          <label for="checkout_url">Selar or Payhip URL</label>
+          <input type="url" id="checkout_url" required placeholder="https://selar.co/... or https://payhip.com/..." />
         </div>
-        <div class="form-group">
-          <label>Description</label>
-          <textarea id="description" rows="3" required placeholder="Brief breakdown of what is included..."></textarea>
+
+        <div class="field">
+          <label for="bio">Short Bio / What It Solves</label>
+          <textarea id="bio" rows="3" required placeholder="Quick breakdown for buyers..."></textarea>
         </div>
-        <button type="submit" class="btn">Publish Drop</button>
-        <button type="button" class="btn" style="background: var(--border); color: var(--text); margin-top: 0.5rem;" id="signout-btn">Sign Out</button>
+
+        <div class="field">
+          <label for="video_file">Explainer Video (Up to 5 Min Max · MP4 / WebM)</label>
+          <input type="file" id="video_file" accept="video/mp4,video/webm,video/quicktime" />
+          <div class="hint">Target 5 min max; keep size within your Supabase reels bucket limit (default 50 MB guard below).</div>
+        </div>
+
+        <div class="field">
+          <label for="video_url">Or Direct Video URL (Optional)</label>
+          <input type="url" id="video_url" placeholder="https://..." />
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Publish to Index →</button>
+          <button type="button" class="btn secondary" id="signout-btn">Sign Out</button>
+        </div>
       </form>
     </div>
 
-    <div id="feedback" class="feedback"></div>
+    <div id="status" class="status hidden"></div>
   </div>
 
   <script type="module">
@@ -135,4 +189,21 @@
 
     const SUPABASE_URL = 'https://ameqcwbseucmvypxqheo.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UWAuXK2ZwLQOdNNX2r7V_g_Z1AzRO8h';
-    const supabase = createClient(SUPABASE_URL, SUP
+    const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const loginSection = document.getElementById('login-section');
+    const adminSection = document.getElementById('admin-section');
+    const statusEl = document.getElementById('status');
+    const categorySelect = document.getElementById('category');
+
+    function showStatus(msg, isErr = false) {
+      statusEl.textContent = msg;
+      statusEl.className = isErr ? 'status err' : 'status';
+    }
+
+    async function loadCategories() {
+      const { data } = await supabase.from('products').select('category');
+      if (!data) return;
+      const existing = new Set([...categorySelect.options].map(o => o.value));
+      
